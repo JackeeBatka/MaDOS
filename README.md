@@ -1,6 +1,8 @@
 My project for high school final exam
 
-## Special dir(s)
-```
-    testy/ - directory where i test code/learn and copy from sources directly to understand problematics
-    
+I used AI for optimization:
+Claude
+Qwen
+
+Also used resources from OSDev Wiki
+And bootloader limine accesible on github
