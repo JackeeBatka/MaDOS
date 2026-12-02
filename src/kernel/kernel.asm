@@ -35,7 +35,8 @@ outb_serial:
     ret
 
 section .data
-early_serial_message db 'Limine', 0x0D, 0x0A, 0
+early_serial_message:
+    db 'Limine', 0x0D, 0x0A, 0
 
 section .bss
     align 4096
