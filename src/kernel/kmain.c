@@ -1,4 +1,4 @@
-﻿#include <stdint.h>
+#include <stdint.h>
 #include <stddef.h>
 #include <limine.h>
 
@@ -44,6 +44,8 @@ void kmain(void) {
     if (limine_framebuffer_request.response != NULL &&
         limine_framebuffer_request.response->framebuffer_count > 0) {
         puts_serial("Framebuffer available!\n");
+    } else {
+        puts_serial("Framebuffer not available!\n");
     }
 
     /* Check if terminal is available */
@@ -55,7 +57,11 @@ void kmain(void) {
         struct limine_terminal *term = limine_terminal_request.response->terminals[0];
         if (term != NULL && limine_terminal_request.response->write != NULL) {
             limine_terminal_request.response->write(term, "Hello from terminal!\n", 21);
+        } else {
+            puts_serial("Terminal write function not available!\n");
         }
+    } else {
+        puts_serial("Terminal not available!\n");
     }
 
     while (1) __asm__("hlt");
