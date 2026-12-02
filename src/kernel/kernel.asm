@@ -1,4 +1,4 @@
-; 64-bit ELF kernel with Limine boot protocol
+﻿; 64-bit ELF kernel with Limine boot protocol
 bits 64
 section .text
 global _start
@@ -17,8 +17,8 @@ _start:
 
 puts_serial:
     ; rsi: pointer to string
-    ; rdi: port number (0x3F8 for COM1)
-    mov rdi, 0x3F8
+    ; dx: port number (0x3F8 for COM1)
+    mov dx, 0x3F8
     .loop:
         lodsb
         test al, al
@@ -30,8 +30,8 @@ puts_serial:
 
 outb_serial:
     ; al: byte to send
-    ; rdi: port number
-    outb al, rdi
+    ; dx: port number
+    out dx, al
     ret
 
 section .data
