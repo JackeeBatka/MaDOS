@@ -14,7 +14,6 @@ _start:
 
     call kmain
     hlt
-    jmp $
 
 puts_serial:
     ; rsi: pointer to string
