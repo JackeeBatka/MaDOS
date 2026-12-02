@@ -34,13 +34,13 @@ outb_serial:
     outb al, rdi
     ret
 
+early_serial_message db 'Limine', 0x0D, 0x0A, 0
+
 section .bss
     align 4096
     stack_bottom:
         resb 4096
     stack_top:
-
-early_serial_message db 'Limine', 0x0D, 0x0A, 0
 
 ; Limine request sections (markers for the bootloader)
 section .limine_requests_start
