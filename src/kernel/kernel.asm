@@ -1,4 +1,4 @@
-﻿; 64-bit ELF kernel with Limine boot protocol
+; 64-bit ELF kernel with Limine boot protocol
 bits 64
 section .text
 global _start
@@ -9,32 +9,39 @@ _start:
     mov rsp, stack_top
 
     ; Early serial output
-    mov al, 'L'
-    out 0x3f8, al
-    mov al, 'i'
-    out 0x3f8, al
-    mov al, 'm'
-    out 0x3f8, al
-    mov al, 'i'
-    out 0x3f8, al
-    mov al, 'n'
-    out 0x3f8, al
-    mov al, 'e'
-    out 0x3f8, al
-    mov al, 0x0D
-    out 0x3f8, al
-    mov al, 0x0A
-    out 0x3f8, al
+    mov rsi, early_serial_message
+    call puts_serial
 
     call kmain
     hlt
     jmp $
 
+puts_serial:
+    ; rsi: pointer to string
+    ; rdi: port number (0x3F8 for COM1)
+    mov rdi, 0x3F8
+    .loop:
+        lodsb
+        test al, al
+        jz .done
+        call outb_serial
+        jmp .loop
+    .done:
+        ret
+
+outb_serial:
+    ; al: byte to send
+    ; rdi: port number
+    outb al, rdi
+    ret
+
 section .bss
-    align 16
+    align 4096
     stack_bottom:
-        resb 16384
+        resb 4096
     stack_top:
+
+early_serial_message db 'Limine', 0x0D, 0x0A, 0
 
 ; Limine request sections (markers for the bootloader)
 section .limine_requests_start
