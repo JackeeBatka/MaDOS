@@ -36,7 +36,7 @@ outb_serial:
 
 section .data
 early_serial_message:
-    db 'Limine', 0x0D, 0x0A, 0
+    db 'Limine bootloader', 0x0D, 0x0A, 0
 
 section .bss
     align 4096
@@ -46,5 +46,5 @@ section .bss
 
 ; Limine request sections (markers for the bootloader)
 section .limine_requests_start
-section .limine_requests_end
 section .limine_requests
+section .limine_requests_end
