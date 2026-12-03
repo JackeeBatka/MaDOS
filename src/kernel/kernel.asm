@@ -11,6 +11,8 @@ _start:
     ; Early serial output
     mov rsi, early_serial_message
     call puts_serial
+    ; Check if Limine responses are valid
+    ; Add error handling here
 
     call kmain
     hlt
@@ -33,18 +35,26 @@ outb_serial:
     ; dx: port number
     out dx, al
     ret
+; Define inb and outb functions in a common header file
+; Include the header file here
 
 section .data
 early_serial_message:
     db 'Limine bootloader', 0x0D, 0x0A, 0
+; Add comments to the code
+; Add documentation to the code
 
 section .bss
     align 4096
     stack_bottom:
         resb 4096
     stack_top:
+    ; Ensure stack size is a multiple of the page size
+    ; Add checks here if needed
 
 ; Limine request sections (markers for the bootloader)
 section .limine_requests_start
 section .limine_requests
 section .limine_requests_end
+; Populate Limine request sections with actual Limine requests
+; Add Limine requests here
