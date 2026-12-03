@@ -63,7 +63,7 @@ LIMINE_REQUESTS_START_MARKER;
 LIMINE_REQUESTS_END_MARKER;
 
 void kmain(void) {
-    puts_serial("kmain start\n");
+    puts_serial("kmain start\n", 37);
 
     puts_serial("Hello from kmain!\n", 37); // White
 
@@ -88,7 +88,7 @@ void kmain(void) {
             puts_serial("Terminal write function not available!\n", 33); // Yellow
         }
     } else {
-        puts_serial("Terminal not available!\n");
+        puts_serial("Terminal not available!\n", 31);
     }
 
     while (1) __asm__("hlt");
