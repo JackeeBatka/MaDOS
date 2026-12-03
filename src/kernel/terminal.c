@@ -68,4 +68,20 @@ void terminal_puthex(uint64_t val) {
     }
     buf[16] = 0;
     terminal_puts(buf);
+}#include "terminal.h"
+#include <limine.h>
+
+volatile uint32_t *fb_addr;
+uint64_t fb_pitch, fb_width, fb_height, fb_bpp;
+
+void terminal_init(void) {
+    // Initialize terminal
+}
+
+void terminal_puts(const char *str) {
+    // Print a string to the terminal
+}
+
+void terminal_puthex(uint64_t num) {
+    // Print a hexadecimal number to the terminal
 }

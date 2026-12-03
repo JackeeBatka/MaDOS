@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <limine.h>
 #include "terminal.h"
+#include "terminal.c"
 
 LIMINE_BASE_REVISION(0);
 
