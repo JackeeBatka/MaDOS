@@ -24,9 +24,13 @@ $(BUILD_DIR)/kernel.o: kernel/kernel.asm
 $(BUILD_DIR)/kmain.o: kernel/kmain.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
+# Kompilace terminal.c -> terminal.o
+$(BUILD_DIR)/terminal.o: kernel/terminal.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
 # Linkování do ELF
-$(KERNEL_ELF): $(BUILD_DIR)/kernel.o $(BUILD_DIR)/kmain.o linker.ld
-	$(LD) $(LDFLAGS) -o $@ $(BUILD_DIR)/kernel.o $(BUILD_DIR)/kmain.o
+$(KERNEL_ELF): $(BUILD_DIR)/kernel.o $(BUILD_DIR)/kmain.o $(BUILD_DIR)/terminal.o linker.ld
+	$(LD) $(LDFLAGS) -o $@ $(BUILD_DIR)/kernel.o $(BUILD_DIR)/kmain.o $(BUILD_DIR)/terminal.o
 
 LIMINE_TOOL = ../boot/limine/limine
 

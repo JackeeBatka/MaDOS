@@ -1,4 +1,4 @@
-﻿; 64-bit ELF kernel with Limine boot protocol
+; 64-bit ELF kernel with Limine boot protocol
 bits 64
 section .text
 global _start
@@ -86,5 +86,3 @@ section .bss
     stack_bottom:
         resb 4096
     stack_top:
-
-
