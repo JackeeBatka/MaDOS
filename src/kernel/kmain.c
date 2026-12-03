@@ -83,7 +83,7 @@ void kmain(void) {
         /* Use terminal write function if available */
         struct limine_terminal *term = limine_terminal_request.response->terminals[0];
         if (term != NULL && limine_terminal_request.response->write != NULL) {
-            limine_terminal_request.response->write(term, "Hello from terminal!\n", 21);
+            limine_terminal_request.response->write(term, "Hello from terminal!\n", 37); // White
         } else {
             puts_serial("Terminal write function not available!\n", 33); // Yellow
         }
