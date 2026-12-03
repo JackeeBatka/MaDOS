@@ -22,14 +22,32 @@ void puts_serial(const char *s) {
     while (*s) putchar_serial(*s++);
 }
 
-/* Limine base revision request (required) */
+void terminal_callback (struct limine_terminal *terminal, uint64_t number, uint64_t arg0, uint64_t arg1, uint64_t arg2){
+    (void)terminal; (void)number; (void)arg0; (void)arg1; (void)arg2;
+    //handle callback
+}
+
+/* Limine base revision request */
 LIMINE_BASE_REVISION(0);
 
 /* Limine framebuffer request */
-struct limine_framebuffer_request limine_framebuffer_request = LIMINE_FRAMEBUFFER_REQUEST;
+__attribute__((section(".limine_requests"), used))
+struct limine_framebuffer_request limine_framebuffer_request = {
+    .id = LIMINE_FRAMEBUFFER_REQUEST,
+    .revision = 0,
+    .response = NULL
+};
 
 /* Limine terminal request */
-struct limine_terminal_request limine_terminal_request = LIMINE_TERMINAL_REQUEST;
+__attribute__((section(".limine_requests"), used))
+struct limine_terminal_request limine_terminal_request = {
+    .id = LIMINE_TERMINAL_REQUEST,
+    .revision = 0,
+    .response = NULL,
+    .callback = terminal_callback
+};
+
+
 
 /* Limine request delimiters */
 LIMINE_REQUESTS_START_MARKER;

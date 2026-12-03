@@ -57,7 +57,7 @@ $(ISO): $(KERNEL_ELF) $(LIMINE_TOOL) ../boot/limine/limine.cfg ../boot/limine/li
 	$(LIMINE_TOOL) bios-install $(ISO)
 
 run: $(ISO)
-	qemu-system-x86_64 -cdrom $(ISO) -M q35 -m 256M -serial stdio
+	qemu-system-x86_64 -cdrom $(ISO) -M q35 -m 256M -device VGA -vga std -serial stdio
 
 clean:
 	rm -rf $(BUILD_DIR)
