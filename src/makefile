@@ -24,9 +24,25 @@ $(BUILD_DIR)/kernel.o: kernel/kernel.asm
 $(BUILD_DIR)/kmain.o: kernel/kmain.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
+# Kompilace font8x16.S -> font8x16.o
+$(BUILD_DIR)/font8x16.o: kernel/font8x16.S kernel/font8x16.inc
+	$(ASM) -f elf64 $< -o $@
+
+# Kompilace fb.c -> fb.o
+$(BUILD_DIR)/fb.o: kernel/fb.c kernel/font8x16.inc
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Kompilace string.c -> string.o
+$(BUILD_DIR)/string.o: kernel/string.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Kompilace keyboard.c -> keyboard.o
+$(BUILD_DIR)/keyboard.o: kernel/keyboard.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
 # Linkování do ELF
-$(KERNEL_ELF): $(BUILD_DIR)/kernel.o $(BUILD_DIR)/kmain.o linker.ld
-	$(LD) $(LDFLAGS) -o $@ $(BUILD_DIR)/kernel.o $(BUILD_DIR)/kmain.o
+$(KERNEL_ELF): $(BUILD_DIR)/kernel.o $(BUILD_DIR)/kmain.o $(BUILD_DIR)/fb.o $(BUILD_DIR)/keyboard.o $(BUILD_DIR)/font8x16.o $(BUILD_DIR)/string.o linker.ld
+	$(LD) $(LDFLAGS) -o $@ $(BUILD_DIR)/kernel.o $(BUILD_DIR)/kmain.o $(BUILD_DIR)/fb.o $(BUILD_DIR)/keyboard.o $(BUILD_DIR)/font8x16.o $(BUILD_DIR)/string.o
 
 LIMINE_TOOL = ../boot/limine/limine
 

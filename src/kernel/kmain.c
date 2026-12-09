@@ -26,13 +26,18 @@ void puts_serial(const char *s) {
 LIMINE_BASE_REVISION(0);
 
 /* Limine framebuffer request */
+__attribute__((section(".limine_requests")))
 struct limine_framebuffer_request limine_framebuffer_request = LIMINE_FRAMEBUFFER_REQUEST;
 
 /* Limine terminal request */
+__attribute__((section(".limine_requests")))
 struct limine_terminal_request limine_terminal_request = LIMINE_TERMINAL_REQUEST;
 
 /* Limine request delimiters */
+__attribute__((section(".limine_requests_start")))
 LIMINE_REQUESTS_START_MARKER;
+
+__attribute__((section(".limine_requests_end")))
 LIMINE_REQUESTS_END_MARKER;
 
 void kmain(void) {
